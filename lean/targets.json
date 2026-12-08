@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092934-2459-HannaA232695ParityFromIndexFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)$ be the unique rational formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\nWrite $a(n)=n!\\,[x^n]A(x)$ for the integer exponential generating function coefficients. Hanna conjectured that $2\\mid a(n)$ for every $n\\ge 4$.",
+          "title": "Paul D. Hanna’s OEIS A232695 parity conjecture from index 4",
+          "value": "The conjecture identifies the cutoff after which every exponential coefficient is even. The source expansion gives $a(3)=11$, so the asserted cutoff is sharp."
+        },
+        "zh": {
+          "statement": "设 $A(x)$ 是满足下式的唯一有理系数形式幂级数。\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\n记指数生成函数的整数系数为 $a(n)=n!\\,[x^n]A(x)$。Hanna 猜想对所有 $n\\ge 4$，都有 $2\\mid a(n)$。",
+          "title": "Paul D. Hanna 的 OEIS A232695 从下标 4 起的偶性猜想",
+          "value": "该猜想给出指数生成函数系数此后恒为偶数的起始下标。原文展开给出 $a(3)=11$，故这一阈值恰好。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A232695/internal, revision #22 (Dec 03 2013 20:44:17), second congruence in %C CONJECTURES, “a(n) == 0 (mod 2) for n>=4.” %N gives the formal equation and A(0)=1, %e gives the exponential expansion, and %O and %A give the zero-based offset and authorship.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed this congruence in OEIS A232695. At the pinned TrureTuring commit, HannaA232695Congruences.result gives every normalized rational formal solution an integer factorial-coefficient sequence and proves its evenness from index 4 in the second congruence. The Lean adaptation establishes the existence and uniqueness of the normalized series with TrureTuring’s PowerSeriesNormalizedContraction.exists_unique_fixed.",
+        "revision": "55d40a0112c6933de0d0cce263eda24f4fa69d75",
+        "sha256": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6"
+      },
+      "state": "preparing",
+      "target_digest": "cb94920f4679c8b205c277df97524ba271a26eed616820410ad1efe2180e101c"
+    }
+  }
 }
