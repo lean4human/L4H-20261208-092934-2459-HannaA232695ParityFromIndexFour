@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).",
+      "id": "normalized-formal-derivative-substitution",
+      "lean_fragment": "def hannaA232695IsSolution (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (PowerSeries.X * (PowerSeries.derivative (R := ℚ) A) ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)$ be the unique rational formal power series satisfying",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "∃ A : PowerSeries ℚ, hannaA232695IsSolution A ∧\n    (∀ B : PowerSeries ℚ, hannaA232695IsSolution B → B = A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)=n!\\,[x^n]A(x)$ for the integer exponential generating function coefficients.",
+      "id": "integer-exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that $2\\mid a(n)$ for every $n\\ge 4$.",
+      "id": "parity-from-four",
+      "lean_fragment": "(∀ n : ℕ, 4 ≤ n → (2 : ℤ) ∣ a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55d40a0112c6933de0d0cce263eda24f4fa69d75",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives the unique normalized rational formal solution and asserts all-index integrality and evenness from index four.",
+      "credit": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013, second congruence under COMMENTS. The sequence entry is credited to Hanna on 27 November 2013. TrureTuring later proved this congruence for every normalized solution. https://github.com/oeis/oeisdata/blob/29609b755bdf232a2551b2cac36ac26e05d636c0/seq/A232/A232695.seq#L5-L11",
+      "motivation": "Hanna asks when the exponential coefficients of his implicit series become permanently even. The expansion gives a(3)=11, so the conjectured cutoff is sharp.",
+      "statement": "Let $A(x)$ be the unique rational formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\nWrite $a(n)=n!\\,[x^n]A(x)$ for the integer exponential generating function coefficients. Hanna conjectured that $2\\mid a(n)$ for every $n\\ge 4$.",
+      "title": "Paul D. Hanna’s OEIS A232695 parity conjecture from index 4"
+    },
+    "zh": {
+      "contribution": "冻结目标给出正规化有理形式幂级数解的存在唯一性，断言所有指数系数均为整数且从下标 4 起均为偶数。",
+      "credit": "原题为 Paul D. Hanna 的 OEIS A232695 第 22 版 COMMENTS 栏第二条同余。数列条目署名日期为 2013 年 11 月 27 日，所引版本日期为 2013 年 12 月 3 日。TrureTuring 后续证明了这个同余。https://github.com/oeis/oeisdata/blob/29609b755bdf232a2551b2cac36ac26e05d636c0/seq/A232/A232695.seq#L5-L11",
+      "motivation": "Hanna 猜想隐式形式幂级数的指数系数从下标 4 起恒为偶数。原文展开给出 a(3)=11，因此这个起点恰好。",
+      "statement": "设 $A(x)$ 是满足下式的唯一有理系数形式幂级数。\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\n记指数生成函数的整数系数为 $a(n)=n!\\,[x^n]A(x)$。Hanna 猜想对所有 $n\\ge 4$，都有 $2\\mid a(n)$。",
+      "title": "Paul D. Hanna 的 OEIS A232695 从下标 4 起的偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092934-2459-HannaA232695ParityFromIndexFour",
+  "review_scope": {
+    "boundary_cases": "The source expansion gives a(3)=11, and n=4 itself is included. The integrality witness includes n=0 with a(0)=1.",
+    "correspondence": {
+      "conclusion": "For every natural n at least 4, the corresponding integer coefficient is divisible by 2.",
+      "correspondence": "Formal integration with constant term set to one gives a coefficient contraction. Agreement through degree d−1 propagates through degree d at the next step. The factorial-normalized coefficient n![x^n]A is the image in ℚ of the same integer-valued sequence at every index. Integer divisibility by 2 expresses the stated congruence.",
+      "definitions": "Work in formal power series over ℚ with constant term one. The inner series X(A′)^5 has zero constant term, so ordinary formal composition is defined. The factorial-normalized coefficient n![x^n]A is the image in ℚ of the same integer-valued sequence at every index.",
+      "hypotheses": "The formal equation uses exponent 5 inside the substitution and constant term one.",
+      "reviewer": "site-review-oNxDpmTI8RzTnNVgKBqvPvUs-pT2yu8L80BI0obndfw",
+      "scope": "The first COMMENTS congruence is modulo 5 at all indices. The remaining clauses ask for modulus 4 from 10, modulus 8 from 18, and modulus 2^k from 8k−6 for k>1. A232696 studies a different sequence, defined by reciprocal substitution.",
+      "source_statement": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013, second congruence in %C under CONJECTURES. %N, %e and %O specify the equation, coefficients and indexing. https://github.com/oeis/oeisdata/blob/29609b755bdf232a2551b2cac36ac26e05d636c0/seq/A232/A232695.seq#L5-L11"
+    },
+    "dependencies": "The OEIS source defines the sequence and states the conjecture. TrureTuring supplies the normalized fixed-point theorem (https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Invariants/PowerSeriesNormalizedContraction.lean#L39) and the integrality and parity theorem (https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Residue/HannaA232695Congruences.lean#L116).",
+    "domains": "Rational formal power series, zero-based natural indices, and integer exponential coefficients.",
+    "nonvacuity": "Formal integration with constant term set to one gives a coefficient contraction. Agreement through degree d−1 propagates through degree d at the next step. The pinned congruence theorem then supplies the integer coefficient witness for the resulting series.",
+    "preparer": "site-publication-55d40a0112c6933de0d0cce263eda24f4fa69d75",
+    "reviewer": "site-review-oNxDpmTI8RzTnNVgKBqvPvUs-pT2yu8L80BI0obndfw",
+    "source_sha256": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6",
+    "target_digest": "cb94920f4679c8b205c277df97524ba271a26eed616820410ad1efe2180e101c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232695/internal, revision #22 (Dec 03 2013 20:44:17), second congruence in %C CONJECTURES, “a(n) == 0 (mod 2) for n>=4.” %N gives the formal equation and A(0)=1, %e gives the exponential expansion, and %O and %A give the zero-based offset and authorship.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed this congruence in OEIS A232695. At the pinned TrureTuring commit, HannaA232695Congruences.result gives every normalized rational formal solution an integer factorial-coefficient sequence and proves its evenness from index 4 in the second congruence. The Lean adaptation establishes the existence and uniqueness of the normalized series with TrureTuring’s PowerSeriesNormalizedContraction.exists_unique_fixed.",
+    "revision": "55d40a0112c6933de0d0cce263eda24f4fa69d75",
+    "sha256": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6"
+  },
+  "source_digest": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6",
+  "sources": {
+    "README.md": {
+      "sha256": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\ndef hannaA232695IsSolution (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (PowerSeries.X * (PowerSeries.derivative (R := ℚ) A) ^ 5)\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℚ, hannaA232695IsSolution A ∧\n    (∀ B : PowerSeries ℚ, hannaA232695IsSolution B → B = A) ∧\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ)) ∧\n      (∀ n : ℕ, 4 ≤ n → (2 : ℤ) ∣ a n)\n",
+    "state": "preparing",
+    "target_digest": "cb94920f4679c8b205c277df97524ba271a26eed616820410ad1efe2180e101c"
+  },
+  "target_id": "proposition"
+}

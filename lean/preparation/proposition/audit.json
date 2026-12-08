@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the right side is A(0)=1, so A′(0)=1.",
+      "clause": "normalized-formal-derivative-substitution",
+      "conclusion": "The formal derivative equals the substitution of X times its fifth power in A.",
+      "definitions": "Work in formal power series over ℚ with constant term one. The inner series X(A′)^5 has zero constant term, so ordinary formal composition is defined.",
+      "dependencies": "OEIS %N and %e, Mathlib formal differentiation and substitution.",
+      "hypotheses": "The equation is normalized by fixing the constant coefficient of A to one.",
+      "nonvacuity": "Formal integration with constant term set to one gives a coefficient contraction. Agreement through degree d−1 propagates through degree d at the next step.",
+      "quantifiers": "The solution predicate is defined for every rational formal series A.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant coefficient one supplies the initial agreement.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "Formal integration with constant term set to one gives a coefficient contraction. Agreement through degree d−1 propagates through degree d at the next step.",
+      "definitions": "The same equation and normalization are imposed on A and B.",
+      "dependencies": "The adapter uses exists_unique_fixed at https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Invariants/PowerSeriesNormalizedContraction.lean#L39.",
+      "hypotheses": "Both A and the arbitrary comparison series B live in ℚ[[x]] and obey the same normalized equation.",
+      "nonvacuity": "The fixed-point construction produces the full normalized series coefficient by coefficient.",
+      "quantifiers": "One solution A exists, and every normalized rational formal solution B equals A.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013 specifies the sequence. The Lean adapter justifies existence and uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the normalization and 0!=1 give a(0)=1, consistent with the zero-based OEIS offset.",
+      "clause": "integer-exponential-coefficients",
+      "conclusion": "The equality is evaluated in ℚ at every index, including zero.",
+      "definitions": "The factorial-normalized coefficient n![x^n]A is the image in ℚ of the same integer-valued sequence at every index.",
+      "dependencies": "OEIS %e and %O and the integer witness in https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Residue/HannaA232695Congruences.lean#L116.",
+      "hypotheses": "A is the normalized rational formal solution.",
+      "nonvacuity": "The coefficient witness comes from the fixed theorem applied to the constructed solution.",
+      "quantifiers": "One integer sequence represents all indices n∈ℕ.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013 supplies the exponential-coefficient convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source expansion gives a(3)=11, and n=4 itself is included.",
+      "clause": "parity-from-four",
+      "conclusion": "For every natural n at least 4, the corresponding integer coefficient is divisible by 2.",
+      "definitions": "The divisor and the coefficient are both integers.",
+      "dependencies": "OEIS %C second congruence, and the second divisibility conjunct of https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Residue/HannaA232695Congruences.lean#L116.",
+      "hypotheses": "The same a satisfies the factorial-coefficient identities at every index.",
+      "nonvacuity": "The normalized solution and coefficient witness exist. The divisibility obligation covers the entire infinite tail.",
+      "quantifiers": "All natural indices n from four onward are included, with no upper bound.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013 poses this congruence. The first COMMENTS congruence is modulo 5 at all indices. The remaining clauses ask for modulus 4 from 10, modulus 8 from 18, and modulus 2^k from 8k−6 for k>1. A232696 studies a different sequence, defined by reciprocal substitution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b3f59c96637fe1b82efe8972229f4b5f8d760d1b735d07d49a577482368986a",
+  "repository": "lean4human/L4H-20261208-092934-2459-HannaA232695ParityFromIndexFour",
+  "reviewer_operation": "site-review-oNxDpmTI8RzTnNVgKBqvPvUs-pT2yu8L80BI0obndfw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses bind the normalized rational series, formal composition, zero-based factorial coefficients, and integer divisibility at every index at least four. The adapter establishes existence and uniqueness for the same equation and verifies the complete frozen proposition. The original source and the theorem agree on the sequence and on the threshold under review.",
+  "source_digest": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6",
+  "target_id": "proposition"
+}
