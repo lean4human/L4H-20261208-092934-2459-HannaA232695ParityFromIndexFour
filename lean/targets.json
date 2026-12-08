@@ -24,6 +24,30 @@
           "value": "该猜想给出指数生成函数系数此后恒为偶数的起始下标。原文展开给出 $a(3)=11$，故这一阈值恰好。"
         }
       },
+      "review": {
+        "boundary_cases": "The source expansion gives a(3)=11, and n=4 itself is included. The integrality witness includes n=0 with a(0)=1.",
+        "correspondence": {
+          "conclusion": "For every natural n at least 4, the corresponding integer coefficient is divisible by 2.",
+          "correspondence": "Formal integration with constant term set to one gives a coefficient contraction. Agreement through degree d−1 propagates through degree d at the next step. The factorial-normalized coefficient n![x^n]A is the image in ℚ of the same integer-valued sequence at every index. Integer divisibility by 2 expresses the stated congruence.",
+          "definitions": "Work in formal power series over ℚ with constant term one. The inner series X(A′)^5 has zero constant term, so ordinary formal composition is defined. The factorial-normalized coefficient n![x^n]A is the image in ℚ of the same integer-valued sequence at every index.",
+          "hypotheses": "The formal equation uses exponent 5 inside the substitution and constant term one.",
+          "reviewer": "site-review-oNxDpmTI8RzTnNVgKBqvPvUs-pT2yu8L80BI0obndfw",
+          "scope": "The first COMMENTS congruence is modulo 5 at all indices. The remaining clauses ask for modulus 4 from 10, modulus 8 from 18, and modulus 2^k from 8k−6 for k>1. A232696 studies a different sequence, defined by reciprocal substitution.",
+          "source_statement": "Paul D. Hanna, OEIS A232695, approved revision #22, 3 December 2013, second congruence in %C under CONJECTURES. %N, %e and %O specify the equation, coefficients and indexing. https://github.com/oeis/oeisdata/blob/29609b755bdf232a2551b2cac36ac26e05d636c0/seq/A232/A232695.seq#L5-L11"
+        },
+        "dependencies": "The OEIS source defines the sequence and states the conjecture. TrureTuring supplies the normalized fixed-point theorem (https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Invariants/PowerSeriesNormalizedContraction.lean#L39) and the integrality and parity theorem (https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S1/Recurrence/Residue/HannaA232695Congruences.lean#L116).",
+        "domains": "Rational formal power series, zero-based natural indices, and integer exponential coefficients.",
+        "evidence": {
+          "audit_sha256": "71ba721da573b75342e6c4815c3f924a0516347b79b84715b1026c959bf32471",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5b3f59c96637fe1b82efe8972229f4b5f8d760d1b735d07d49a577482368986a"
+        },
+        "nonvacuity": "Formal integration with constant term set to one gives a coefficient contraction. Agreement through degree d−1 propagates through degree d at the next step. The pinned congruence theorem then supplies the integer coefficient witness for the resulting series.",
+        "preparer": "site-publication-55d40a0112c6933de0d0cce263eda24f4fa69d75",
+        "reviewer": "site-review-oNxDpmTI8RzTnNVgKBqvPvUs-pT2yu8L80BI0obndfw",
+        "source_sha256": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6",
+        "target_digest": "cb94920f4679c8b205c277df97524ba271a26eed616820410ad1efe2180e101c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "55d40a0112c6933de0d0cce263eda24f4fa69d75",
         "sha256": "dc07efbe2ae512eb9caee8d6d6ba78a02d7d4cdfc2e1cc7b79f069e63395c8c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb94920f4679c8b205c277df97524ba271a26eed616820410ad1efe2180e101c"
     }
   }
